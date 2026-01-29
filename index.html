@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Memories Page</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="erek.css">
+</head>
+<body>
+
+<!-- FILM STRIP SECTION -->
+<div class="film-container">
+
+  <!-- MAIN CARD -->
+  <div class="main-card">
+    <img src="feona/cat.jpg" class="main-img" alt="CHIN">
+    <h2>My Constant</h2>
+    <p class="main-message">“I'm always here for you.”</p>
+
+    <!-- FILM-STRIP FRAMES -->
+    <div class="film-strip">
+      <div class="frame">
+        <img src="feona/first.jpg" alt="First Date">
+        <span>HAHAHA FIRST DATE</span>
+      </div>
+      <div class="frame">
+        <img src="feona/la lang.jpg" alt="WALA LANG">
+        <span>BLE</span>
+      </div>
+      <div class="frame">
+        <img src="feona/cutie.jpg" alt="CUTIE">
+        <span>SO CUTE</span>
+      </div>
+      <div class="frame">
+        <img src="feona/pretty.jpg" alt="SO PRETTY">
+        <span>Ganda mo naman</span>
+      </div>
+      <div class="frame">
+        <img src="feona/love u.jpg" alt="I LOVE YOU">
+        <span>Us 💖 — “Together always”</span>
+      </div>
+      <div class="frame">
+        <img src="feona/meow.jpg" alt="MEOW">
+        <span>Birthday 🎂 — “Celebrating you”</span>
+      </div>
+      <div class="frame">
+        <img src="feona/hala.jpg" alt="HALA">
+        <span>Vacation 🌴 — “Sun, sand, and smiles”</span>
+      </div>
+      <div class="frame">
+        <img src="feona/betlog.jpg" alt="BETLOG">
+        <span>Special Moment ✨ — “Forever in my heart”</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- OPTIONAL MESSAGE BOX -->
+<div class="message-box">
+  <p>“You Complete Me”</p>
+</div>
+
+<!-- SMALL MUSIC PLAYER -->
+<div class="music-player-small">
+  <audio id="myAudio" src="music/Bruno Major - Nothing (Lyrics).mp3"></audio>
+  <button id="playBtn">▶</button>
+  <span id="trackTitle">Nothing</span>
+</div>
+
+<!-- JS FOR PLAY/PAUSE -->
+<script>
+  const audio = document.getElementById("myAudio");
+  const playBtn = document.getElementById("playBtn");
+
+  playBtn.addEventListener("click", () => {
+    if(audio.paused){
+      audio.play();
+      playBtn.textContent = "⏸️";
+    } else {
+      audio.pause();
+      playBtn.textContent = "▶️";
+    }
+  });
+</script>
+
+</body>
+</html>

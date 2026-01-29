@@ -1,0 +1,222 @@
+/* ===== GENERAL RESET ===== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Fredoka One', cursive, sans-serif;
+  background: #111;
+  color: #fff;
+}
+
+/* ===== FILM STRIP SECTION ===== */
+.film-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 40px auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.main-card {
+  position: relative;
+  width: 80vw;
+  max-width: 350px;
+  height: 50vh;
+  max-height: 450px;
+  border-radius: 12px;
+  cursor: pointer;
+  overflow: visible;
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.main-card .main-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+  z-index: 0;
+}
+
+.main-card h2 {
+  position: relative;
+  z-index: 1;
+  font-size: 2rem;
+  color: #fff;
+  text-shadow: 1px 1px 5px rgba(0,0,0,0.7);
+}
+
+.main-card .main-message {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+  color: #fff;
+  text-align: center;
+  width: 90%;
+  font-size: 1rem;
+  text-shadow: 1px 1px 5px rgba(0,0,0,0.7);
+}
+
+/* FILM STRIP HIDDEN BY DEFAULT */
+.film-strip {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  gap: 15px;
+  transform: translate(-50%, -50%) scaleX(0);
+  opacity: 0;
+  transition: 0.6s ease;
+  overflow-x: auto;
+}
+
+/* FRAME STYLE */
+.frame {
+  position: relative;
+  width: 160px;
+  height: 220px;
+  background: #000;
+  border: 3px solid #eee;
+  overflow: hidden;
+  border-radius: 8px;
+  transition: transform 0.3s ease, z-index 0.3s ease;
+  flex-shrink: 0;
+}
+
+.frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.frame span {
+  font-size: 0.9rem;
+  text-align: center;
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  background: rgba(0,0,0,0.6);
+  color: #fff;
+  padding: 5px 0;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+/* HOVER EFFECTS */
+.main-card:hover {
+  transform: scale(1.05);
+}
+
+.main-card:hover .film-strip {
+  transform: translate(-50%, -50%) scaleX(1);
+  opacity: 1;
+}
+
+.frame:hover {
+  transform: scale(1.1);
+  z-index: 10;
+}
+
+.frame:hover span {
+  opacity: 1;
+}
+
+/* ===== MESSAGE BOX ===== */
+.message-box {
+  width: 80%;
+  max-width: 600px;
+  margin: 20px auto;
+  padding: 15px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 12px;
+  text-align: center;
+  font-size: 1.1rem;
+  color: #fff;
+}
+
+/* ===== SMALL MUSIC PLAYER ===== */
+.music-player-small {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  background: #222;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  font-family: 'Fredoka One', cursive, sans-serif;
+  color: #fff;
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1000;
+}
+
+.music-player-small button {
+  border: none;
+  background: #ff4d6d;
+  color: #fff;
+  font-size: 18px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.music-player-small button:hover {
+  background: #ff1a4d;
+}
+
+.music-player-small span {
+  font-size: 14px;
+  font-weight: bold;
+}
+
+/* ===== MEDIA QUERIES FOR MOBILE ===== */
+@media screen and (max-width: 600px) {
+  .main-card {
+    width: 90vw;
+    height: 35vh;
+  }
+
+  .film-strip {
+    flex-direction: column;
+    gap: 10px;
+    transform: translate(-50%, -50%) scaleY(0);
+  }
+
+  .main-card:hover .film-strip {
+    transform: translate(-50%, -50%) scaleY(1);
+    opacity: 1;
+  }
+
+  .frame {
+    width: 70vw;
+    height: 150px;
+  }
+
+  .music-player-small {
+    bottom: 10px;
+    right: 10px;
+    padding: 6px 8px;
+    gap: 6px;
+    font-size: 12px;
+  }
+
+  .music-player-small button {
+    font-size: 14px;
+    padding: 4px 8px;
+  }
+
+  .music-player-small span {
+    font-size: 12px;
+  }
+}
