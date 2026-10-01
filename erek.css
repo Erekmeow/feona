@@ -7,18 +7,54 @@
 
 body {
   font-family: 'Fredoka One', cursive, sans-serif;
-  background: #111;
   color: #fff;
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  /* ============================================================
+     ★★★ BACKGROUND IMAGE: change the file name in url(...) below ★★★
+     Put your image in the feona/ folder (or change the path).
+     "cover" + "fixed" makes it fill any screen size, phone or PC.
+     The dark gradient on top keeps the text readable.
+     ============================================================ */
+  background:
+    linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
+    url("feona/bg.jpg") center / cover no-repeat fixed;
+  background-color: #111; /* shown if the image can't load */
+}
+
+/* ===== START SCREEN (tap to open + play music) ===== */
+.start-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.85);
+  font-size: clamp(1.2rem, 5vw, 2rem);
+  text-align: center;
+  padding: 20px;
+  cursor: pointer;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+.start-screen.hide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 /* ===== FILM STRIP SECTION ===== */
 .film-container {
   width: 100%;
   max-width: 1200px;
-  margin: 40px auto;
+  margin: 40px auto 0;
+  padding: 0 12px;
   display: flex;
   justify-content: center;
-  align-items: center;
+  align-items: flex-start;
+  transition: padding-bottom 0.4s ease;
 }
 
 .main-card {
@@ -26,10 +62,10 @@ body {
   width: 80vw;
   max-width: 350px;
   height: 50vh;
+  height: 50dvh;
   max-height: 450px;
   border-radius: 12px;
   cursor: pointer;
-  overflow: visible;
   text-align: center;
   transition: transform 0.3s ease;
 }
@@ -66,17 +102,85 @@ body {
   text-shadow: 1px 1px 5px rgba(0,0,0,0.7);
 }
 
-/* FILM STRIP HIDDEN BY DEFAULT */
+/* FILM STRIP: sits under the card, scrolls sideways, works with any number of photos */
 .film-strip {
   position: absolute;
+  z-index: 2;
   top: 50%;
   left: 50%;
+  width: min(94vw, 900px);
   display: flex;
   gap: 15px;
-  transform: translate(-50%, -50%) scaleX(0);
-  opacity: 0;
-  transition: 0.6s ease;
+  padding: 10px 6px;
   overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  cursor: default;
+
+  transform: translate(-50%, calc(-50% - 10px));
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s ease, transform 0.5s ease, visibility 0.5s;
+}
+
+/* The cat photo and its text fade away when tapped */
+.main-card .main-img,
+.main-card h2,
+.main-card .main-message {
+  transition: opacity 0.6s ease, transform 0.6s ease, filter 0.6s ease;
+}
+
+.main-card.open .main-img {
+  opacity: 0;
+  transform: scale(1.25) rotate(-6deg);
+  filter: blur(8px);
+  pointer-events: none;
+}
+
+.main-card.open h2 {
+  opacity: 0;
+  transform: translateY(-30px);
+  pointer-events: none;
+}
+
+.main-card.open .main-message {
+  opacity: 0;
+  transform: translateX(-50%) translateY(30px);
+  pointer-events: none;
+}
+
+/* soft pink glow that hints "tap me" (stops once opened) */
+.main-card:not(.open) {
+  animation: glowPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 77, 109, 0.0); }
+  50%      { box-shadow: 0 0 28px 6px rgba(255, 77, 109, 0.55); }
+}
+
+/* OPEN STATE (tap the card): strip takes the cat's place */
+.main-card.open .film-strip {
+  transform: translate(-50%, -50%);
+  opacity: 1;
+  visibility: visible;
+}
+
+/* each photo pops in one after another, like film frames dropping in */
+.main-card.open .frame {
+  animation: framePop 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.25) backwards;
+  animation-delay: calc(var(--i, 0) * 100ms + 250ms);
+}
+
+@keyframes framePop {
+  from {
+    opacity: 0;
+    transform: translateY(60px) rotate(-12deg) scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* FRAME STYLE */
@@ -88,8 +192,9 @@ body {
   border: 3px solid #eee;
   overflow: hidden;
   border-radius: 8px;
-  transition: transform 0.3s ease, z-index 0.3s ease;
+  transition: transform 0.3s ease;
   flex-shrink: 0;
+  scroll-snap-align: center;
 }
 
 .frame img {
@@ -106,41 +211,115 @@ body {
   width: 100%;
   background: rgba(0,0,0,0.6);
   color: #fff;
-  padding: 5px 0;
+  padding: 5px 4px;
   opacity: 0;
   transition: opacity 0.3s ease;
 }
 
-/* HOVER EFFECTS */
-.main-card:hover {
-  transform: scale(1.05);
+/* DESKTOP-ONLY HOVER EFFECTS (phones have no hover) */
+@media (hover: hover) {
+  .main-card:hover {
+    transform: scale(1.05);
+  }
+
+  .frame:hover {
+    transform: scale(1.06);
+  }
+
+  .frame:hover span {
+    opacity: 1;
+  }
 }
 
-.main-card:hover .film-strip {
-  transform: translate(-50%, -50%) scaleX(1);
-  opacity: 1;
-}
-
-.frame:hover {
-  transform: scale(1.1);
-  z-index: 10;
-}
-
-.frame:hover span {
-  opacity: 1;
+/* PHONES / TOUCH: captions always visible */
+@media (hover: none) {
+  .frame span {
+    opacity: 1;
+  }
 }
 
 /* ===== MESSAGE BOX ===== */
 .message-box {
   width: 80%;
   max-width: 600px;
-  margin: 20px auto;
+  margin: 20px auto 40px;
   padding: 15px;
-  background: rgba(255,255,255,0.1);
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(4px);
   border-radius: 12px;
   text-align: center;
   font-size: 1.1rem;
   color: #fff;
+}
+
+/* ===== PHOTOBOOTH VIDEOS ===== */
+.video-section {
+  width: min(94vw, 900px);
+  margin: 0 auto 110px; /* bottom space so the music player never covers the videos */
+  text-align: center;
+}
+
+.video-section h3 {
+  font-size: 1.5rem;
+  margin-bottom: 16px;
+  text-shadow: 1px 1px 5px rgba(0,0,0,0.7);
+}
+
+.video-grid {
+  display: flex;
+  flex-wrap: wrap;          /* side by side on desktop, stacked on phones */
+  justify-content: center;
+  gap: 20px;
+}
+
+.video-card {
+  flex: 1 1 260px;
+  max-width: 360px;
+  background: #000;
+  border: 3px solid #eee;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+}
+
+.video-card video {
+  display: block;
+  width: 100%;
+  max-height: 75vh;
+  object-fit: contain;
+  background: #000;
+}
+
+.video-card span {
+  display: block;
+  padding: 8px 0;
+  font-size: 0.9rem;
+  background: rgba(255,255,255,0.08);
+}
+
+/* slide-up reveal when scrolled into view */
+.reveal {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.show {
+  opacity: 1;
+  transform: none;
+}
+
+/* respect people who turn animations off */
+@media (prefers-reduced-motion: reduce) {
+  .main-card:not(.open),
+  .main-card.open .frame {
+    animation: none;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
 
 /* ===== SMALL MUSIC PLAYER ===== */
@@ -182,25 +361,23 @@ body {
 
 /* ===== MEDIA QUERIES FOR MOBILE ===== */
 @media screen and (max-width: 600px) {
+  .film-container {
+    margin-top: 24px;
+  }
+
   .main-card {
     width: 90vw;
-    height: 35vh;
+    height: 45vh;
+    height: 45dvh;
   }
 
-  .film-strip {
-    flex-direction: column;
-    gap: 10px;
-    transform: translate(-50%, -50%) scaleY(0);
-  }
-
-  .main-card:hover .film-strip {
-    transform: translate(-50%, -50%) scaleY(1);
-    opacity: 1;
+  .main-card h2 {
+    font-size: 1.6rem;
   }
 
   .frame {
-    width: 70vw;
-    height: 150px;
+    width: 42vw;
+    height: 190px;
   }
 
   .music-player-small {
@@ -208,7 +385,6 @@ body {
     right: 10px;
     padding: 6px 8px;
     gap: 6px;
-    font-size: 12px;
   }
 
   .music-player-small button {
